@@ -1,0 +1,6 @@
+{
+  "name": "Trip Insights",
+  "description": "Student Trip Planning & Preference Analytics dashboard powered by live Google Sheets survey responses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

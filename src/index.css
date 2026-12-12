@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant blue (&:where(.theme-blue, .theme-blue *));
+
+@layer base {
+  :root {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  .theme-blue {
+    color-scheme: light;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Crisp styled numbers across cards, charts, and tables */
+.araku-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.araku-num-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  border-radius: 0.4rem;
+  padding: 0.125rem 0.45rem;
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+}
+
+.theme-blue .araku-num-chip {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+}
+
+.dark .araku-num-chip {
+  background-color: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+/* Remove rectangular SVG browser focus outline box & hover background cursor box on ALL Recharts charts */
+.recharts-wrapper,
+.recharts-wrapper *,
+.recharts-surface,
+.recharts-surface *,
+.recharts-sector,
+.recharts-sector:focus,
+.recharts-layer,
+.recharts-layer:focus,
+.recharts-rectangle,
+.recharts-rectangle:focus,
+svg.recharts-surface *:focus,
+svg.recharts-surface *:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.recharts-tooltip-cursor {
+  display: none !important;
+  fill: transparent !important;
+  stroke: transparent !important;
+}
+
+.araku-card-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease;
+}
+
+.araku-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.18),
+    0 4px 10px -4px rgba(15, 23, 42, 0.06);
+}
+
+.theme-blue .araku-card-hover:hover {
+  box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.18),
+    0 4px 10px -4px rgba(15, 23, 42, 0.06);
+}
+
+.dark .araku-card-hover:hover {
+  box-shadow: 0 12px 28px -10px rgba(16, 185, 129, 0.22),
+    0 4px 12px -4px rgba(0, 0, 0, 0.45);
+}
+
+@media print {
+  aside,
+  header button,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
