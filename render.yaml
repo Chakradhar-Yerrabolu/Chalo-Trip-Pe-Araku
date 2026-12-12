@@ -3,12 +3,19 @@ services:
     name: chalo-trip-pe-araku
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build
-    startCommand: NODE_ENV=production node server.ts
+
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+
     envVars:
       - key: NODE_ENV
         value: production
+
       - key: DASHBOARD_PASSWORD
         sync: false
+
+      - key: SESSION_SECRET
+        sync: false
+
       - key: GOOGLE_SHEET_URL
         sync: false
